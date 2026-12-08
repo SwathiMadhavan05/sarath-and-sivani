@@ -24,6 +24,14 @@
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap"
     rel="stylesheet">
   <style>
+    @font-face {
+      font-family: 'Edensor';
+      src: url('assets/edensor.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       /* Color Palette from 6.jpg: NERO · BRONZO · BORDEAUX · GOLD + Ivory Cream */
       --nero: #0a0a0a;
@@ -570,13 +578,33 @@
       transform: none
     }
 
-    .hero-stage.lit .hw-1 { transition-delay: .04s }
-    .hero-stage.lit .hw-2 { transition-delay: .22s }
-    .hero-stage.lit .hw-3 { transition-delay: .42s }
-    .hero-stage.lit .hw-4 { transition-delay: .62s }
-    .hero-stage.lit .hw-5 { transition-delay: .80s }
-    .hero-stage.lit .hw-6 { transition-delay: 1.00s }
-    .hero-stage.lit .hw-7 { transition-delay: 1.18s }
+    .hero-stage.lit .hw-1 {
+      transition-delay: .04s
+    }
+
+    .hero-stage.lit .hw-2 {
+      transition-delay: .22s
+    }
+
+    .hero-stage.lit .hw-3 {
+      transition-delay: .42s
+    }
+
+    .hero-stage.lit .hw-4 {
+      transition-delay: .62s
+    }
+
+    .hero-stage.lit .hw-5 {
+      transition-delay: .80s
+    }
+
+    .hero-stage.lit .hw-6 {
+      transition-delay: 1.00s
+    }
+
+    .hero-stage.lit .hw-7 {
+      transition-delay: 1.18s
+    }
 
     .hero-ganesha {
       color: var(--gold);
@@ -592,10 +620,10 @@
     }
 
     .hero-big-name {
-      font-family: 'Bodoni Moda', var(--serif);
+      font-family: 'Edensor', 'Bodoni Moda', var(--serif);
       font-optical-sizing: auto;
-      font-weight: 500;
-      font-size: clamp(36px, 10.2vw, 48px);
+      font-weight: 400;
+      font-size: clamp(38px, 10.6vw, 50px);
       line-height: 1.04;
       letter-spacing: .01em;
       color: var(--bordeaux);
@@ -624,11 +652,11 @@
     }
 
     .hero-and-rule span {
-      font-family: 'Bodoni Moda', var(--serif);
+      font-family: 'Edensor', 'Bodoni Moda', var(--serif);
       font-optical-sizing: auto;
       font-style: italic;
-      font-weight: 500;
-      font-size: 21px;
+      font-weight: 400;
+      font-size: 22px;
       line-height: 1;
       color: var(--gold)
     }
@@ -1434,7 +1462,7 @@
       padding: 12px 2px
     }
 
-    .ev-row + .ev-row {
+    .ev-row+.ev-row {
       border-top: 1px solid rgba(198, 150, 65, .24)
     }
 
@@ -2032,21 +2060,25 @@
         </div>
 
         <div class="hero-txt">
-          <svg class="hero-ganesha hw-line hw-1" width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M32 10c-5 0-9 3-9 7 0 2 1 4 3 5-5 1-9 5-9 10 0 4 2 7 5 9-1 4 1 9 5 11h10c4-2 6-7 5-11 3-2 5-5 5-9 0-5-4-9-9-10 2-1 3-3 3-5 0-4-4-7-9-7z"/>
-            <path d="M29 27c0 6-1 11 4 14 3 2 7 1 7-2 0-2-2-3-4-2"/>
-            <path d="M20 22c-6-2-10 2-9 8 1 4 5 6 8 5"/>
-            <path d="M44 22c6-2 10 2 9 8-1 4-5 6-8 5"/>
-            <path d="M26 14c2-4 10-4 12 0"/>
+          <svg class="hero-ganesha hw-line hw-1" width="36" height="36" viewBox="0 0 64 64" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M32 10c-5 0-9 3-9 7 0 2 1 4 3 5-5 1-9 5-9 10 0 4 2 7 5 9-1 4 1 9 5 11h10c4-2 6-7 5-11 3-2 5-5 5-9 0-5-4-9-9-10 2-1 3-3 3-5 0-4-4-7-9-7z" />
+            <path d="M29 27c0 6-1 11 4 14 3 2 7 1 7-2 0-2-2-3-4-2" />
+            <path d="M20 22c-6-2-10 2-9 8 1 4 5 6 8 5" />
+            <path d="M44 22c6-2 10 2 9 8-1 4-5 6-8 5" />
+            <path d="M26 14c2-4 10-4 12 0" />
           </svg>
-          <p class="hero-invite-top hw-line hw-2">TOGETHER WITH OUR FAMILIES<br>WE JOYFULLY INVITE YOU TO<br>CELEBRATE THE WEDDING OF</p>
+          <p class="hero-invite-top hw-line hw-2">TOGETHER WITH OUR FAMILIES<br>WE JOYFULLY INVITE YOU TO<br>CELEBRATE
+            THE WEDDING OF</p>
           <h1 class="hero-big-name hw-line hw-3">SARATH</h1>
           <div class="hero-and-rule hw-line hw-4"><span>and</span></div>
           <div class="hero-big-name second hw-line hw-5">SIVANI</div>
           <p class="hero-promise hw-line hw-6">TWO SOULS. ONE PROMISE.</p>
           <div class="scroll-cue hw-line hw-7 no-pdf" aria-hidden="true">
             SCROLL DOWN
-            <svg width="20" height="34" viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="34" viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="1" width="14" height="20" rx="7" />
               <circle cx="11" cy="7" r="1.2" fill="currentColor" />
               <path d="M6 26l5 5 5-5M6 32l5 5 5-5" />
@@ -2066,15 +2098,16 @@
             <div class="hosts-box rv">
               <div class="hosts-entry">
                 <p class="hosts-name">Mr. Thekkil Madhavan Nair &amp; Mrs. Prasanna Madhavan Nair</p>
-                <p class="hosts-addr">&ldquo;Vaishnavam&rdquo;, Madayarkunni, Periya, Kasaragod Dt</p>
+                <p class="hosts-addr">&ldquo;Vaishnavam&rdquo;, Madayarkunnil, Periya, Kasaragod Dt</p>
               </div>
               <div class="hosts-entry">
-                <p class="hosts-name">Mr. Muraleedharan &amp; Ms. Priya Muraleedharan</p>
+                <p class="hosts-name">Mr. Muraleedharan &amp; Mrs. Priya Muraleedharan</p>
                 <p class="hosts-addr">Niduvappuram, Karivelloor</p>
               </div>
             </div>
 
-            <p class="letter rv">Request the honour of your gracious presence with family and friends to bless the marriage
+            <p class="letter rv">Request the honour of your gracious presence with family and friends to bless the
+              marriage
               of our son.</p>
           </div>
 
@@ -2112,10 +2145,18 @@
       <p class="rv" id="cdHeading">We're getting married</p>
       <h2 class="pc-names rv">Sarath &amp; Sivani</h2>
       <div class="pc rv">
-        <div class="pc-col"><div class="pc-tile"><b id="cdD">0</b></div><span>DAYS</span></div>
-        <div class="pc-col"><div class="pc-tile"><b id="cdH">0</b></div><span>HOURS</span></div>
-        <div class="pc-col"><div class="pc-tile"><b id="cdM">0</b></div><span>MINUTES</span></div>
-        <div class="pc-col"><div class="pc-tile"><b id="cdS">0</b></div><span>SECONDS</span></div>
+        <div class="pc-col">
+          <div class="pc-tile"><b id="cdD">0</b></div><span>DAYS</span>
+        </div>
+        <div class="pc-col">
+          <div class="pc-tile"><b id="cdH">0</b></div><span>HOURS</span>
+        </div>
+        <div class="pc-col">
+          <div class="pc-tile"><b id="cdM">0</b></div><span>MINUTES</span>
+        </div>
+        <div class="pc-col">
+          <div class="pc-tile"><b id="cdS">0</b></div><span>SECONDS</span>
+        </div>
       </div>
       <p class="rv" id="cdSub">Until blending our lives</p>
     </section>
@@ -2126,27 +2167,35 @@
         <svg class="fam-garland fam-garland-l" viewBox="0 0 36 220" fill="none">
           <defs>
             <linearGradient id="bellG1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f6dd9c"/><stop offset=".5" stop-color="#c69641"/><stop offset="1" stop-color="#7a541a"/>
+              <stop offset="0" stop-color="#f6dd9c" />
+              <stop offset=".5" stop-color="#c69641" />
+              <stop offset="1" stop-color="#7a541a" />
             </linearGradient>
           </defs>
-          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6"/>
-          <circle cx="18" cy="24" r="3" fill="url(#bellG1)"/><circle cx="18" cy="48" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="72" r="3" fill="url(#bellG1)"/><circle cx="18" cy="96" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="120" r="3" fill="url(#bellG1)"/><circle cx="18" cy="144" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="168" r="3" fill="url(#bellG1)"/>
-          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)"/>
-          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b"/>
-          <circle cx="18" cy="196" r="3" fill="#c69641"/>
+          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6" />
+          <circle cx="18" cy="24" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="48" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="72" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="96" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="120" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="144" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="168" r="3" fill="url(#bellG1)" />
+          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)" />
+          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b" />
+          <circle cx="18" cy="196" r="3" fill="#c69641" />
         </svg>
         <svg class="fam-garland fam-garland-r" viewBox="0 0 36 220" fill="none">
-          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6"/>
-          <circle cx="18" cy="24" r="3" fill="url(#bellG1)"/><circle cx="18" cy="48" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="72" r="3" fill="url(#bellG1)"/><circle cx="18" cy="96" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="120" r="3" fill="url(#bellG1)"/><circle cx="18" cy="144" r="2.6" fill="url(#bellG1)"/>
-          <circle cx="18" cy="168" r="3" fill="url(#bellG1)"/>
-          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)"/>
-          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b"/>
-          <circle cx="18" cy="196" r="3" fill="#c69641"/>
+          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6" />
+          <circle cx="18" cy="24" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="48" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="72" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="96" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="120" r="3" fill="url(#bellG1)" />
+          <circle cx="18" cy="144" r="2.6" fill="url(#bellG1)" />
+          <circle cx="18" cy="168" r="3" fill="url(#bellG1)" />
+          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)" />
+          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b" />
+          <circle cx="18" cy="196" r="3" fill="#c69641" />
         </svg>
       </div>
       <div class="fam-inner">
@@ -2208,30 +2257,46 @@
       </div>
 
       <div class="wishes-band" id="wishes">
-        <svg class="wish-lotus rv" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-          <path d="M14 2C11.5 6 11.5 11 14 15C16.5 11 16.5 6 14 2Z"/>
-          <path d="M14 15C9 14 5.5 10.5 4.5 5.5C8.5 6 11.5 9.5 14 15Z"/>
-          <path d="M14 15C19 14 22.5 10.5 23.5 5.5C19.5 6 16.5 9.5 14 15Z"/>
+        <svg class="wish-lotus rv" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor"
+          stroke-width="1.25" aria-hidden="true">
+          <path d="M14 2C11.5 6 11.5 11 14 15C16.5 11 16.5 6 14 2Z" />
+          <path d="M14 15C9 14 5.5 10.5 4.5 5.5C8.5 6 11.5 9.5 14 15Z" />
+          <path d="M14 15C19 14 22.5 10.5 23.5 5.5C19.5 6 16.5 9.5 14 15Z" />
         </svg>
         <div class="wish-eyebrow rv"><span>LEAVE A BLESSING</span></div>
         <h2 class="h-serif rv">Share Your Wishes<span class="wish-sub-script">for the Couple</span></h2>
         <div id="wishCount">&nbsp;</div>
         <div class="wish-form no-pdf">
           <div class="wish-field">
-            <svg class="wish-field-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+            <svg class="wish-field-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
+            </svg>
             <input class="input" id="wisherName" maxlength="40" placeholder="Your name">
           </div>
           <div class="wish-field">
-            <svg class="wish-field-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <svg class="wish-field-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
             <textarea class="textarea" id="wisherMsg" maxlength="400" placeholder="Write your wish..."></textarea>
           </div>
           <button class="wfl-submit" type="button" onclick="sendWish()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22l-4-9-9-4Z" />
+            </svg>
             SEND BLESSINGS
           </button>
         </div>
         <div class="wish-heart-div rv" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path
+              d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z" />
+          </svg>
         </div>
         <div id="wgrid"></div>
         <button class="pill no-pdf" id="wishMore" type="button" onclick="showMoreWishes()">LOAD MORE</button>
