@@ -20,6 +20,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
     rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       /* Color Palette from 6.jpg: NERO · BRONZO · BORDEAUX · GOLD + Ivory Cream */
@@ -589,11 +592,12 @@
     }
 
     .hero-big-name {
-      font-family: var(--caps);
-      font-weight: 400;
-      font-size: clamp(34px, 9.5vw, 44px);
-      line-height: 1.08;
-      letter-spacing: .09em;
+      font-family: 'Bodoni Moda', var(--serif);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: clamp(36px, 10.2vw, 48px);
+      line-height: 1.04;
+      letter-spacing: .01em;
       color: var(--bordeaux);
       margin-top: 10px
     }
@@ -620,8 +624,10 @@
     }
 
     .hero-and-rule span {
-      font-family: var(--serif);
+      font-family: 'Bodoni Moda', var(--serif);
+      font-optical-sizing: auto;
       font-style: italic;
+      font-weight: 500;
       font-size: 21px;
       line-height: 1;
       color: var(--gold)
