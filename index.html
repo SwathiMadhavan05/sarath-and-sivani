@@ -527,6 +527,19 @@
     }
 
     /* First-screen text matching Image (11) — clean transparent text with handwritten reveal */
+    .hero-stage,
+    .hero-txt,
+    .hero-txt * {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none
+    }
+
+    .hero-txt ::selection,
+    .hero-txt::selection {
+      background: transparent
+    }
+
     .hero-txt {
       position: relative;
       z-index: 3;
@@ -534,7 +547,8 @@
       max-width: 340px;
       padding: clamp(86px, 14.5svh, 134px) 8px 10px;
       text-align: center;
-      background: transparent
+      background: transparent;
+      pointer-events: none
     }
 
     .hw-line {
@@ -2495,6 +2509,7 @@
       let dragging = false, startY = 0, pull = 0, moved = false, firedThisDrag = false;
 
       function triggerShower() {
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e) { }
         hero.classList.add('lit');
         const rect = wrap.getBoundingClientRect();
         flowerEngine.burst(72, rect.left + rect.width / 2, rect.bottom - 18);
