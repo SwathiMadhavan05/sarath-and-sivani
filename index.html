@@ -189,7 +189,7 @@
       overflow: hidden;
       cursor: pointer;
       background: transparent;
-      transition: opacity .95s ease
+      transition: opacity .45s ease
     }
 
     #envelope .env-stage {
@@ -208,7 +208,7 @@
       height: 100%;
       object-fit: cover;
       background: #2a1c15;
-      transition: transform .95s ease
+      transition: transform .45s ease
     }
 
     #envelope .env-shade {
@@ -2294,14 +2294,25 @@
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function seeded(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
-    /* ═════════ envelope (animation.mov — cross-dissolve into first screen) ═════════ */
+    /* ═════════ envelope (animation.mov — cross-dissolve into first screen before inner card) ═════════ */
     let landingDone = false;
     function finishLanding() {
       if (landingDone) return; landingDone = true;
-      const env = $('#envelope');
+      const env = $('#envelope'), v = $('#landingVideo');
       document.body.classList.remove('locked');
       env.classList.add('done', 'gone');
-      setTimeout(() => { env.style.display = 'none'; }, 960);
+      if (v) {
+        const stopAtFlaps = () => {
+          if (env.style.display === 'none') return;
+          if (v.currentTime >= 3.10) { try { v.pause(); } catch (e) { } return; }
+          requestAnimationFrame(stopAtFlaps);
+        };
+        requestAnimationFrame(stopAtFlaps);
+      }
+      setTimeout(() => {
+        if (v) { try { v.pause(); } catch (e) { } }
+        env.style.display = 'none';
+      }, 480);
     }
     function openInvite() {
       if (window.startAutoScroll) startAutoScroll();
@@ -2310,14 +2321,20 @@
       env.classList.add('playing');
       bgmStart();
       if (!v) { finishLanding(); return; }
-      const onTime = () => { if (v.currentTime >= 3.25) { v.removeEventListener('timeupdate', onTime); finishLanding(); } };
-      v.addEventListener('timeupdate', onTime);
+      const watchCut = () => {
+        if (landingDone) return;
+        if (v.currentTime >= 2.80) { v.removeEventListener('timeupdate', watchCut); finishLanding(); return; }
+        requestAnimationFrame(watchCut);
+      };
+      v.addEventListener('timeupdate', watchCut);
       v.addEventListener('ended', finishLanding, { once: true });
       v.addEventListener('error', finishLanding, { once: true });
       try { v.currentTime = 0; } catch (e) { }
       const p = v.play();
       if (p && p.catch) p.catch(finishLanding);
-      setTimeout(finishLanding, 3900);
+      else requestAnimationFrame(watchCut);
+      if (p && p.then) p.then(() => requestAnimationFrame(watchCut));
+      setTimeout(finishLanding, 3300);
     }
     $('#envelope').addEventListener('click', openInvite);
     $('#envelope').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
