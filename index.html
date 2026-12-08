@@ -181,7 +181,7 @@
       transform: none
     }
 
-    /* ═════════ ENVELOPE VIDEO INTRO (animation.mov — zero blank screen) ═════════ */
+    /* ═════════ ENVELOPE VIDEO INTRO (animation.mov — cross-dissolves into first screen) ═════════ */
     #envelope {
       position: fixed;
       inset: 0;
@@ -189,7 +189,7 @@
       overflow: hidden;
       cursor: pointer;
       background: transparent;
-      transition: transform .72s cubic-bezier(.7, 0, .3, 1), opacity .48s ease
+      transition: opacity .95s ease
     }
 
     #envelope .env-stage {
@@ -208,7 +208,7 @@
       height: 100%;
       object-fit: cover;
       background: #2a1c15;
-      transition: transform .72s cubic-bezier(.7, 0, .3, 1)
+      transition: transform .95s ease
     }
 
     #envelope .env-shade {
@@ -227,7 +227,7 @@
     }
 
     #envelope.done .env-video {
-      transform: scale(1.06)
+      transform: scale(1.03)
     }
 
     #envelope .env-names {
@@ -294,7 +294,6 @@
     }
 
     #envelope.gone {
-      transform: translateY(-100%);
       opacity: 0;
       pointer-events: none
     }
@@ -433,34 +432,7 @@
       opacity: 0
     }
 
-    /* Soft glowing golden light shimmer & 6 animated hanging brass lamp halos aligned to hero-arch.jpg */
-    .hero-sheen {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(ellipse 68% 52% at 50% 24%, rgba(255, 244, 210, .62), transparent 72%);
-      transition: opacity .35s ease
-    }
-
-    .hero-stage.lit .hero-sheen {
-      opacity: 1;
-      animation: sheenPulse 4.5s ease-in-out infinite
-    }
-
-    @keyframes sheenPulse {
-
-      0%,
-      100% {
-        opacity: .55
-      }
-
-      50% {
-        opacity: .98
-      }
-    }
-
+    /* Soft glowing golden lamp halos aligned to hero-arch.jpg (no background blob behind text) */
     .lamp-glow {
       position: absolute;
       width: 94px;
@@ -554,26 +526,28 @@
       }
     }
 
-    /* First-screen text matching Image (11) with handwritten line-by-line inscription reveal */
+    /* First-screen text matching Image (11) — clean transparent text with handwritten reveal */
     .hero-txt {
       position: relative;
       z-index: 3;
-      width: 68%;
-      max-width: 310px;
-      padding: clamp(74px, 13.5svh, 124px) 6px 6px;
-      text-align: center
+      width: 74%;
+      max-width: 340px;
+      padding: clamp(86px, 14.5svh, 134px) 8px 10px;
+      text-align: center;
+      background: transparent
     }
 
     .hw-line {
       opacity: 0;
-      clip-path: inset(0 100% 0 0);
+      clip-path: inset(-4px 100% -4px -4px);
       transform: translateY(4px);
+      background: transparent;
       transition: clip-path .72s cubic-bezier(.38, .06, .2, 1), opacity .45s ease, transform .55s ease
     }
 
     .hero-stage.lit .hw-line {
       opacity: 1;
-      clip-path: inset(0 0 0 0);
+      clip-path: inset(-4px -4px -4px -4px);
       transform: none
     }
 
@@ -584,18 +558,16 @@
     .hero-stage.lit .hw-5 { transition-delay: .80s }
     .hero-stage.lit .hw-6 { transition-delay: 1.00s }
     .hero-stage.lit .hw-7 { transition-delay: 1.18s }
-    .hero-stage.lit .hw-8 { transition-delay: 1.34s }
-    .hero-stage.lit .hw-9 { transition-delay: 1.48s }
 
     .hero-ganesha {
       color: var(--gold);
-      margin: 0 auto 8px
+      margin: 0 auto 10px
     }
 
     .hero-invite-top {
       font-family: var(--caps);
-      font-size: 9px;
-      line-height: 1.55;
+      font-size: 9.5px;
+      line-height: 1.65;
       letter-spacing: .16em;
       color: var(--bronzo)
     }
@@ -603,11 +575,11 @@
     .hero-big-name {
       font-family: var(--caps);
       font-weight: 400;
-      font-size: clamp(32px, 8.8vw, 42px);
+      font-size: clamp(34px, 9.5vw, 44px);
       line-height: 1.08;
-      letter-spacing: .08em;
+      letter-spacing: .09em;
       color: var(--bordeaux);
-      margin-top: 8px
+      margin-top: 10px
     }
 
     .hero-big-name.second {
@@ -619,8 +591,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 4px auto;
-      width: 165px
+      margin: 6px auto;
+      width: 170px
     }
 
     .hero-and-rule::before,
@@ -634,50 +606,23 @@
     .hero-and-rule span {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 20px;
+      font-size: 21px;
       line-height: 1;
       color: var(--gold)
     }
 
     .hero-promise {
-      margin-top: 10px;
+      margin-top: 14px;
       font-family: var(--caps);
-      font-size: 9.5px;
-      letter-spacing: .16em;
+      font-size: 10px;
+      letter-spacing: .18em;
       color: var(--bordeaux)
-    }
-
-    .hero-together {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 19px;
-      line-height: 1.25;
-      color: var(--gold);
-      margin-top: 2px
-    }
-
-    .hero-heart-rule {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 10px auto 8px;
-      width: 145px;
-      color: var(--gold)
-    }
-
-    .hero-heart-rule::before,
-    .hero-heart-rule::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--gold-dim)
     }
 
     .scroll-cue {
       position: relative;
       z-index: 3;
-      margin-top: 6px;
+      margin-top: 18px;
       text-align: center;
       font-family: var(--caps);
       font-size: 11px;
@@ -688,7 +633,7 @@
     }
 
     .hero-stage.lit .scroll-cue {
-      animation: breathe 2.4s ease-in-out 1.9s infinite
+      animation: breathe 2.4s ease-in-out 1.6s infinite
     }
 
     .scroll-cue svg {
@@ -1177,42 +1122,39 @@
       margin-bottom: -100svh;
       z-index: 0;
       overflow: hidden;
-      background: var(--bordeaux) url(assets/families-bg.jpg) center center/100% 100% no-repeat
+      background: var(--bordeaux) url(assets/families-bg.jpg) center center/cover no-repeat
     }
 
-    /* Animated swaying garland strips over the left and right hanging temple bells */
+    /* Delicate hanging golden bell garlands on the left & right that gently swing */
     .fam-garland {
       position: absolute;
-      top: 0;
-      width: 16%;
-      height: 48%;
-      background: url(assets/families-bg.jpg) no-repeat;
-      background-size: 625% 208%;
+      top: -2px;
+      width: 34px;
+      height: auto;
       pointer-events: none;
-      transform-origin: top center
+      transform-origin: top center;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45))
     }
 
     .fam-garland-l {
-      left: 0;
-      background-position: 0% 0%;
-      animation: garlandSwayL 3.8s ease-in-out infinite
+      left: 2.5%;
+      animation: garlandSwayL 3.6s ease-in-out infinite
     }
 
     .fam-garland-r {
-      right: 0;
-      background-position: 100% 0%;
-      animation: garlandSwayR 4.2s ease-in-out .35s infinite
+      right: 2.5%;
+      animation: garlandSwayR 4.1s ease-in-out .35s infinite
     }
 
     @keyframes garlandSwayL {
 
       0%,
       100% {
-        transform: rotate(-1.6deg)
+        transform: rotate(-2.2deg)
       }
 
       50% {
-        transform: rotate(1.8deg)
+        transform: rotate(2.4deg)
       }
     }
 
@@ -1220,11 +1162,11 @@
 
       0%,
       100% {
-        transform: rotate(1.6deg)
+        transform: rotate(2.2deg)
       }
 
       50% {
-        transform: rotate(-1.8deg)
+        transform: rotate(-2.4deg)
       }
     }
 
@@ -2036,7 +1978,6 @@
         <img class="hero-bg" src="assets/hero-arch.jpg?v=2" alt="Ornate Kerala wedding arch with hanging oil lamps">
         <div class="hero-sun" aria-hidden="true"></div>
         <div class="hero-dim" aria-hidden="true"></div>
-        <div class="hero-sheen" aria-hidden="true"></div>
         <div class="hero-motes" aria-hidden="true">
           <i style="left:18%;width:5px;height:5px;--d:6.2s;--dl:0s;--dx:14px"></i>
           <i style="left:28%;width:4px;height:4px;--d:7.5s;--dl:1.2s;--dx:-16px"></i>
@@ -2081,11 +2022,7 @@
           <div class="hero-and-rule hw-line hw-4"><span>and</span></div>
           <div class="hero-big-name second hw-line hw-5">SIVANI</div>
           <p class="hero-promise hw-line hw-6">TWO SOULS. ONE PROMISE.</p>
-          <p class="hero-together hw-line hw-7">a lifetime together.</p>
-          <div class="hero-heart-rule hw-line hw-8" aria-hidden="true">
-            <svg width="13" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
-          </div>
-          <div class="scroll-cue hw-line hw-9 no-pdf" aria-hidden="true">
+          <div class="scroll-cue hw-line hw-7 no-pdf" aria-hidden="true">
             SCROLL DOWN
             <svg width="20" height="34" viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="1" width="14" height="20" rx="7" />
@@ -2164,8 +2101,31 @@
     <!-- ═════════ SECTION 3: OUR FAMILIES (7.jpg background) ═════════ -->
     <section id="sec-3">
       <div class="fam-bg-sticky" aria-hidden="true">
-        <div class="fam-garland fam-garland-l"></div>
-        <div class="fam-garland fam-garland-r"></div>
+        <svg class="fam-garland fam-garland-l" viewBox="0 0 36 220" fill="none">
+          <defs>
+            <linearGradient id="bellG1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6dd9c"/><stop offset=".5" stop-color="#c69641"/><stop offset="1" stop-color="#7a541a"/>
+            </linearGradient>
+          </defs>
+          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6"/>
+          <circle cx="18" cy="24" r="3" fill="url(#bellG1)"/><circle cx="18" cy="48" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="72" r="3" fill="url(#bellG1)"/><circle cx="18" cy="96" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="120" r="3" fill="url(#bellG1)"/><circle cx="18" cy="144" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="168" r="3" fill="url(#bellG1)"/>
+          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)"/>
+          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b"/>
+          <circle cx="18" cy="196" r="3" fill="#c69641"/>
+        </svg>
+        <svg class="fam-garland fam-garland-r" viewBox="0 0 36 220" fill="none">
+          <line x1="18" y1="0" x2="18" y2="188" stroke="#c69641" stroke-width="1.6"/>
+          <circle cx="18" cy="24" r="3" fill="url(#bellG1)"/><circle cx="18" cy="48" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="72" r="3" fill="url(#bellG1)"/><circle cx="18" cy="96" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="120" r="3" fill="url(#bellG1)"/><circle cx="18" cy="144" r="2.6" fill="url(#bellG1)"/>
+          <circle cx="18" cy="168" r="3" fill="url(#bellG1)"/>
+          <path d="M18 176c-4 0-8 5-9 13h18c-1-8-5-13-9-13z" fill="url(#bellG1)"/>
+          <rect x="8" y="189" width="20" height="3.5" rx="1.5" fill="#e0b86b"/>
+          <circle cx="18" cy="196" r="3" fill="#c69641"/>
+        </svg>
       </div>
       <div class="fam-inner">
         <div class="eyebrow rv">With the blessings of</div>
@@ -2320,14 +2280,14 @@
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function seeded(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
-    /* ═══════════ envelope (animation.mov — zero blank screen) ═══════════ */
+    /* ═════════ envelope (animation.mov — cross-dissolve into first screen) ═════════ */
     let landingDone = false;
     function finishLanding() {
       if (landingDone) return; landingDone = true;
       const env = $('#envelope');
       document.body.classList.remove('locked');
       env.classList.add('done', 'gone');
-      setTimeout(() => { env.style.display = 'none'; }, 750);
+      setTimeout(() => { env.style.display = 'none'; }, 960);
     }
     function openInvite() {
       if (window.startAutoScroll) startAutoScroll();
@@ -2336,14 +2296,14 @@
       env.classList.add('playing');
       bgmStart();
       if (!v) { finishLanding(); return; }
-      const onTime = () => { if (v.currentTime >= 3.65) { v.removeEventListener('timeupdate', onTime); finishLanding(); } };
+      const onTime = () => { if (v.currentTime >= 3.25) { v.removeEventListener('timeupdate', onTime); finishLanding(); } };
       v.addEventListener('timeupdate', onTime);
       v.addEventListener('ended', finishLanding, { once: true });
       v.addEventListener('error', finishLanding, { once: true });
       try { v.currentTime = 0; } catch (e) { }
       const p = v.play();
       if (p && p.catch) p.catch(finishLanding);
-      setTimeout(finishLanding, 4200);
+      setTimeout(finishLanding, 3900);
     }
     $('#envelope').addEventListener('click', openInvite);
     $('#envelope').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
