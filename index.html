@@ -935,16 +935,12 @@
       pointer-events: none
     }
 
-    .date-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-top: 20px
+    #revealBtn {
+      margin-top: 22px
     }
 
-    .peel.revealed+.date-actions #revealBtn {
-      display: none
+    .peel.revealed+#revealBtn {
+      visibility: hidden
     }
 
     /* ═════════ HYPERREALISTIC FLOWER CANVAS ═════════ */
@@ -2065,14 +2061,7 @@
                 alt="Saturday · 1202 Dhanumasam 6 · 09 Jan 2027 · Muhurtham 11:00 AM - 12:00 Noon">
               <canvas id="scratchCanvas" class="no-pdf" aria-label="Scratch to reveal the wedding date"></canvas>
             </div>
-            <div class="date-actions no-pdf">
-              <button class="pill no-pdf" id="revealBtn" type="button">REVEAL THE DATE</button>
-              <a class="pill addcal no-pdf" id="calBtn" target="_blank" rel="noopener">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M3 10h18M8 3v4M16 3v4" />
-                </svg>ADD TO CALENDAR</a>
-            </div>
+            <button class="pill no-pdf" id="revealBtn" type="button">REVEAL THE DATE</button>
           </div>
         </div>
       </div>
@@ -2150,7 +2139,7 @@
           <h3>Sarath Madhavan</h3>
           <p class="of">son of</p>
           <p class="par">Mr. Thekkil Madhavan Nair &amp; Mrs. Prasanna Madhavan Nair</p>
-          <p class="house">&ldquo;Vaishnavam&rdquo;<br>Madayarkunni, Periya, Kasaragod Dt</p>
+          <p class="house">&ldquo;Vaishnavam&rdquo;<br>Madayarkunnil, Periya, Kasaragod Dt</p>
           <div class="sib">
             <small>WITH BLESSINGS OF</small>
             <p>Bethur Sukumaran Nair<em>N/o</em></p>
@@ -2688,9 +2677,6 @@
       drawFoil();
 
       $('#revealBtn').addEventListener('click', finish);
-      const s = new Date(WEDDING_ISO), e = new Date(s.getTime() + 3600e3);
-      const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      $('#calBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Sarath & Sivani — Wedding')}&dates=${f(s)}/${f(e)}&location=${encodeURIComponent('Velloor Kodakkath Kottanachery Devaswam Auditorium')}`;
     })();
 
     /* ═════════ countdown ═════════ */
