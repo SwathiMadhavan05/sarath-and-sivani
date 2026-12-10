@@ -197,7 +197,7 @@
       overflow: hidden;
       cursor: pointer;
       background: transparent;
-      transition: opacity .75s ease, transform .75s ease
+      transition: opacity .95s ease, transform .95s ease
     }
 
     #envelope .env-stage {
@@ -227,7 +227,7 @@
 
     #envelope .env-base {
       z-index: 0;
-      transition: opacity .25s linear .55s
+      transition: opacity .35s linear .75s
     }
 
     #envelope.playing .env-base {
@@ -244,28 +244,28 @@
       z-index: 1;
       clip-path: polygon(-2% 102%, 50% 48%, 102% 102%);
       transform-origin: 50% 100%;
-      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) 2.35s, filter 1.6s ease 2.35s, opacity .45s ease 3.85s
+      transition: transform 2.4s cubic-bezier(.36, .04, .2, 1) 3.15s, filter 2.1s ease 3.15s, opacity .6s ease 5.15s
     }
 
     #envelope .env-top {
       z-index: 2;
       clip-path: polygon(-2% -2%, 102% -2%, 50% 54%);
       transform-origin: 50% 0%;
-      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) 2.05s, filter 1.6s ease 2.05s, opacity .45s ease 3.55s
+      transition: transform 2.4s cubic-bezier(.36, .04, .2, 1) 2.75s, filter 2.1s ease 2.75s, opacity .6s ease 4.75s
     }
 
     #envelope .env-left {
       z-index: 3;
       clip-path: polygon(-2% -2%, 52% 51.5%, -2% 102%);
       transform-origin: 0% 50%;
-      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) .85s, filter 1.6s ease .85s, opacity .45s ease 2.35s
+      transition: transform 2.4s cubic-bezier(.36, .04, .2, 1) 1.15s, filter 2.1s ease 1.15s, opacity .6s ease 3.15s
     }
 
     #envelope .env-right {
       z-index: 3;
       clip-path: polygon(102% -2%, 48% 51.5%, 102% 102%);
       transform-origin: 100% 50%;
-      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) .85s, filter 1.6s ease .85s, opacity .45s ease 2.35s
+      transition: transform 2.4s cubic-bezier(.36, .04, .2, 1) 1.15s, filter 2.1s ease 1.15s, opacity .6s ease 3.15s
     }
 
     #envelope .env-seal-obj {
@@ -278,7 +278,7 @@
       pointer-events: none;
       transform: translate3d(-50%, -50%, 14px);
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .62));
-      transition: transform 1.15s cubic-bezier(.25, .65, .25, 1), opacity .55s ease .75s, filter 1s ease
+      transition: transform 1.55s cubic-bezier(.25, .65, .25, 1), opacity .75s ease 1.05s, filter 1.3s ease
     }
 
     #envelope .env-seal-pulse {
@@ -2067,10 +2067,6 @@
       </div>
       <div class="env-seal-pulse" aria-hidden="true"></div>
       <div class="env-shade"></div>
-      <div class="env-names">
-        <b>Sarath <em>&amp;</em> Sivani</b>
-        <small>09 · 01 · 2027</small>
-      </div>
       <div class="tap">TAP THE SEAL<span>an invitation awaits you</span></div>
     </div>
   </div>
@@ -2410,7 +2406,7 @@
       const env = $('#envelope');
       document.body.classList.remove('locked');
       env.classList.add('gone');
-      setTimeout(() => { env.style.display = 'none'; }, 780);
+      setTimeout(() => { env.style.display = 'none'; }, 980);
     }
     function openInvite() {
       if (window.startAutoScroll) startAutoScroll();
@@ -2418,7 +2414,7 @@
       if (env.classList.contains('playing')) return;
       env.classList.add('playing');
       bgmStart();
-      setTimeout(finishLanding, 3950);
+      setTimeout(finishLanding, 5350);
     }
     $('#envelope').addEventListener('click', openInvite);
     $('#envelope').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
