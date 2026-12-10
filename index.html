@@ -189,7 +189,7 @@
       transform: none
     }
 
-    /* ═════════ PHYSICAL ENVELOPE INTRO (Antique Gold S & S Wax Seal — animation.mov choreography) ═════════ */
+    /* ═════════ PHYSICAL ENVELOPE INTRO (Separate Antique Gold S & S Seal + Clean Maroon Flaps — slow animation.mov pacing) ═════════ */
     #envelope {
       position: fixed;
       inset: 0;
@@ -197,7 +197,7 @@
       overflow: hidden;
       cursor: pointer;
       background: transparent;
-      transition: opacity .55s ease, transform .55s ease
+      transition: opacity .75s ease, transform .75s ease
     }
 
     #envelope .env-stage {
@@ -212,23 +212,22 @@
     #envelope .env-3d {
       position: absolute;
       inset: 0;
-      perspective: 1400px;
+      perspective: 1500px;
       transform-style: preserve-3d;
       pointer-events: none
     }
 
     #envelope .env-base,
-    #envelope .env-flap,
-    #envelope .env-seal {
+    #envelope .env-flap {
       position: absolute;
       inset: 0;
-      background: url(assets/envelope-seal.jpg) center center / cover no-repeat;
+      background: url(assets/envelope-flaps.jpg) center center / cover no-repeat;
       pointer-events: none
     }
 
     #envelope .env-base {
       z-index: 0;
-      transition: opacity .12s linear
+      transition: opacity .25s linear .55s
     }
 
     #envelope.playing .env-base {
@@ -245,55 +244,48 @@
       z-index: 1;
       clip-path: polygon(-2% 102%, 50% 48%, 102% 102%);
       transform-origin: 50% 100%;
-      transition: transform 1.05s cubic-bezier(.42, .05, .24, 1) 1.02s, filter .95s ease 1.02s, opacity .25s linear 1.92s
+      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) 2.35s, filter 1.6s ease 2.35s, opacity .45s ease 3.85s
     }
 
     #envelope .env-top {
       z-index: 2;
       clip-path: polygon(-2% -2%, 102% -2%, 50% 54%);
       transform-origin: 50% 0%;
-      transition: transform 1.05s cubic-bezier(.42, .05, .24, 1) .82s, filter .95s ease .82s, opacity .25s linear 1.72s
+      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) 2.05s, filter 1.6s ease 2.05s, opacity .45s ease 3.55s
+    }
+
+    #envelope .env-left {
+      z-index: 3;
+      clip-path: polygon(-2% -2%, 52% 51.5%, -2% 102%);
+      transform-origin: 0% 50%;
+      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) .85s, filter 1.6s ease .85s, opacity .45s ease 2.35s
     }
 
     #envelope .env-right {
       z-index: 3;
       clip-path: polygon(102% -2%, 48% 51.5%, 102% 102%);
       transform-origin: 100% 50%;
-      transition: transform 1.05s cubic-bezier(.45, .05, .24, 1) .12s, filter .95s ease .12s, opacity .24s linear 1.02s
+      transition: transform 1.85s cubic-bezier(.38, .04, .22, 1) .85s, filter 1.6s ease .85s, opacity .45s ease 2.35s
     }
 
-    #envelope .env-left-wing {
+    #envelope .env-seal-obj {
       position: absolute;
-      inset: 0;
-      z-index: 4;
-      transform-origin: 0% 50%;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      left: 51%;
+      top: 51.6%;
+      width: max(min(36.1vw, 173px), 20.31svh);
+      height: auto;
+      z-index: 5;
       pointer-events: none;
-      will-change: transform, opacity;
-      transition: transform 1.05s cubic-bezier(.45, .05, .24, 1) .12s, filter .95s ease .12s, opacity .24s linear 1.02s
-    }
-
-    #envelope .env-left {
-      z-index: 1;
-      clip-path: polygon(-2% -2%, 52% 51.5%, -2% 102%)
-    }
-
-    #envelope .env-seal {
-      z-index: 2;
-      clip-path: circle(max(min(23vw, 110px), 12.6svh) at 50.8% 51.8%);
-      transform: translateZ(4px);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .65))
+      transform: translate3d(-50%, -50%, 14px);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .62));
+      transition: transform 1.15s cubic-bezier(.25, .65, .25, 1), opacity .55s ease .75s, filter 1s ease
     }
 
     #envelope .env-seal-pulse {
       position: absolute;
-      left: 50.8%;
-      top: 51.8%;
-      width: max(min(46vw, 220px), 25.2svh);
+      left: 51%;
+      top: 51.6%;
+      width: max(min(44vw, 212px), 24.4svh);
       aspect-ratio: 1;
       transform: translate3d(-50%, -50%, 16px);
       border-radius: 50%;
@@ -302,7 +294,7 @@
       z-index: 6;
       pointer-events: none;
       animation: sealPulse 2.4s ease-in-out infinite;
-      transition: opacity .22s
+      transition: opacity .35s
     }
 
     @keyframes sealPulse {
@@ -324,7 +316,7 @@
       transform: translateZ(18px);
       pointer-events: none;
       background: linear-gradient(180deg, rgba(10, 10, 10, .15) 0%, transparent 22%, transparent 70%, rgba(10, 10, 10, .86) 90%, rgba(10, 10, 10, .96) 100%);
-      transition: opacity .28s
+      transition: opacity .45s
     }
 
     #envelope.playing .env-shade,
@@ -335,9 +327,15 @@
       animation: none
     }
 
-    #envelope.playing .env-left-wing {
+    #envelope.playing .env-seal-obj {
+      transform: translate3d(-50%, -74%, 95px) scale(1.16) rotate(-7deg);
+      filter: drop-shadow(0 26px 34px rgba(0, 0, 0, .75));
+      opacity: 0
+    }
+
+    #envelope.playing .env-left {
       transform: rotateY(-102deg);
-      filter: brightness(.78);
+      filter: brightness(.74);
       opacity: 0
     }
 
@@ -2056,18 +2054,16 @@
 
 <body class="locked">
 
-  <!-- ═════════ PHYSICAL ENVELOPE INTRO (Antique Gold S & S Wax Seal — animation.mov choreography) ═════════ -->
+  <!-- ═════════ PHYSICAL ENVELOPE INTRO (Separate Antique Gold S & S Seal + Clean Maroon Flaps) ═════════ -->
   <div id="envelope" class="no-pdf" role="button" tabindex="0" aria-label="Tap the seal to open the invitation">
     <div class="env-stage">
       <div class="env-3d" aria-hidden="true">
         <div class="env-base"></div>
         <div class="env-flap env-bot"></div>
         <div class="env-flap env-top"></div>
+        <div class="env-flap env-left"></div>
         <div class="env-flap env-right"></div>
-        <div class="env-left-wing">
-          <div class="env-flap env-left"></div>
-          <div class="env-seal"></div>
-        </div>
+        <img class="env-seal-obj" src="assets/wax-seal.png" alt="">
       </div>
       <div class="env-seal-pulse" aria-hidden="true"></div>
       <div class="env-shade"></div>
@@ -2407,14 +2403,14 @@
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function seeded(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
-    /* ═══════════ physical envelope (replicates animation.mov: seal swings with left wing, side flaps open first, then top & bottom unfold) ═══════════ */
+    /* ═══════════ physical envelope (separate wax seal lifts first, then slow animation.mov flap unfold) ═══════════ */
     let landingDone = false;
     function finishLanding() {
       if (landingDone) return; landingDone = true;
       const env = $('#envelope');
       document.body.classList.remove('locked');
       env.classList.add('gone');
-      setTimeout(() => { env.style.display = 'none'; }, 580);
+      setTimeout(() => { env.style.display = 'none'; }, 780);
     }
     function openInvite() {
       if (window.startAutoScroll) startAutoScroll();
@@ -2422,7 +2418,7 @@
       if (env.classList.contains('playing')) return;
       env.classList.add('playing');
       bgmStart();
-      setTimeout(finishLanding, 2120);
+      setTimeout(finishLanding, 3950);
     }
     $('#envelope').addEventListener('click', openInvite);
     $('#envelope').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
