@@ -2296,7 +2296,8 @@
 
           <div class="sec1-orn rv" aria-hidden="true">
             <svg width="16" height="10" viewBox="0 0 24 14" fill="currentColor">
-              <path d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z"/>
+              <path
+                d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z" />
             </svg>
           </div>
 
@@ -2306,7 +2307,7 @@
 
           <div class="sec1-orn rv" aria-hidden="true">
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
-              <path d="M8 1.5L10.5 6L15 8L10.5 10L8 14.5L5.5 10L1 8L5.5 6Z"/>
+              <path d="M8 1.5L10.5 6L15 8L10.5 10L8 14.5L5.5 10L1 8L5.5 6Z" />
             </svg>
           </div>
 
@@ -2348,7 +2349,7 @@
           <div class="pc-tile"><b id="cdS">0</b></div><span>SECONDS</span>
         </div>
       </div>
-      <p class="rv" id="cdSub">Until blending our lives</p>
+      <p class="rv" id="cdSub">Until Our Stories Intertwine</p>
     </section>
 
     <!-- ═════════ SECTION 3: OUR FAMILIES (7.jpg background) ═════════ -->
@@ -2389,16 +2390,19 @@
         </svg>
       </div>
       <div class="fam-inner">
-        <div class="eyebrow rv">With the blessings of</div>
-        <h2 class="h-serif rv">Our Families</h2>
+        <div class="eyebrow rv">Families joining in</div>
+        <h2 class="h-serif rv">Celebration</h2>
         <div class="divider rv"><i></i></div>
 
         <div class="fam rv">
-          <div class="fam-role-row"><div class="side">THE GROOM</div></div>
+          <div class="fam-role-row">
+            <div class="side">THE GROOM</div>
+          </div>
           <h3>Sarath Madhavan</h3>
           <div class="fam-orn" aria-hidden="true">
             <svg width="16" height="10" viewBox="0 0 24 14" fill="currentColor">
-              <path d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z"/>
+              <path
+                d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z" />
             </svg>
           </div>
           <div class="fam-subwrap">
@@ -2422,11 +2426,14 @@
         <div class="fam-amp rv">&amp;</div>
 
         <div class="fam rv">
-          <div class="fam-role-row"><div class="side">THE BRIDE</div></div>
+          <div class="fam-role-row">
+            <div class="side">THE BRIDE</div>
+          </div>
           <h3>Sivani Muraleedharan</h3>
           <div class="fam-orn" aria-hidden="true">
             <svg width="16" height="10" viewBox="0 0 24 14" fill="currentColor">
-              <path d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z"/>
+              <path
+                d="M12 1c1.8 3.2 1.8 6.8 0 10-1.8-3.2-1.8-6.8 0-10zM12 11c-3.5-.6-6-2.5-7-5.5 2.8.3 5 2.2 7 5.5zM12 11c3.5-.6 6-2.5 7-5.5-2.8.3-5 2.2-7 5.5z" />
             </svg>
           </div>
           <div class="fam-subwrap">
@@ -3072,10 +3079,6 @@
       const total = wishCache.length;
       $('#wishCount').textContent = total ? total + (total === 1 ? ' WISH & BLESSING' : ' WISHES & BLESSINGS') : '';
       const g = $('#wgrid'); g.innerHTML = ''; wishShown = 0;
-      if (!total) {
-        const e = document.createElement('p'); e.className = 'it'; e.style.cssText = 'text-align:center;color:var(--gold-l)';
-        e.textContent = 'Be the first to send your blessings ♡'; g.appendChild(e);
-      }
       showMoreWishes();
     }
     function showMoreWishes() {
