@@ -2289,7 +2289,7 @@
                 <span class="hosts-col-lbl">DAUGHTER OF</span>
                 <p class="hosts-name">Mr. Muraleedharan &amp; Mrs. Priya Muraleedharan</p>
                 <div class="hosts-mini-rule" aria-hidden="true"></div>
-                <p class="hosts-addr">Niduvappuram, Karivelloor</p>
+                <p class="hosts-addr">Niduvappuram, Karivellur</p>
               </div>
             </div>
           </div>
@@ -2551,7 +2551,7 @@
     };
 
     const WEDDING_ISO = "2027-01-09T11:00:00+05:30";
-    const BGM_DEFAULT = "assets/bgm.m4a?v=5";
+    const BGM_DEFAULT = "assets/bgm.m4a?v=6";
     const PDF_FILENAME = "Sarath-and-Sivani-Wedding-Invitation";
     const WISH_STORAGE = "sarath_sivani_wishes_v1";
 
@@ -2980,7 +2980,7 @@
           date: "09 JANUARY 2027",
           time: "11:00 AM – 12:00 NOON",
           note: "(Muhurtham – 1202 Dhanumasam 6)",
-          venue: "VELLOOR KODAKKATH KOTTANACHERY DEVASWAM AUDITORIUM",
+          venue: "VELLUR KODAKKATH KOTTANACHERY DEVASWAM AUDITORIUM",
           addr: "",
           map: DEFAULT_MAPS.wedding
         },
@@ -3025,25 +3025,110 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.rv').forEach(n => io.observe(n));
 
-    /* ═════════ BGM ═════════ */
+    /* ═════════ BGM (seamless crossfaded loop with fade-in & fade-out) ═════════ */
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
     const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
     const _bgmAudio = $('#bgmAudio');
-    function _bgmIcon() { $('#bgmBtn').innerHTML = _bgmAudio.paused ? ICON_PLAY : ICON_PAUSE; }
-    function bgmStart() {
+    let _bgmCtx = null, _bgmGain = null, _bgmBuf = null, _bgmLoading = null;
+    let _bgmPlaying = false, _bgmFallback = false, _bgmResume = false;
+    let _bgmNextAt = 0, _bgmStartOff = 0, _bgmPlayDur = 0, _bgmStep = 0, _bgmTimer = 0;
+
+    function _bgmIcon() {
+      const paused = _bgmFallback ? _bgmAudio.paused : !_bgmPlaying;
+      $('#bgmBtn').innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+    }
+    function _bgmFallbackStart() {
+      _bgmFallback = true;
       if (!_bgmAudio.dataset.src) { _bgmAudio.dataset.src = BGM_DEFAULT; _bgmAudio.src = BGM_DEFAULT; _bgmAudio.load(); }
-      _bgmAudio.volume = .6; $('#bgmBtn').classList.add('show');
-      _bgmAudio.play().catch(() => { }).then(_bgmIcon);
+      _bgmAudio.volume = .6;
+      if (_bgmPlaying) _bgmAudio.play().catch(() => { }).then(_bgmIcon);
+      else _bgmIcon();
+    }
+    function _bgmPump() {
+      if (!_bgmCtx || !_bgmBuf || !_bgmPlaying) return;
+      const now = _bgmCtx.currentTime;
+      if (_bgmNextAt < now - 0.1) _bgmNextAt = now + 0.02;
+      while (_bgmNextAt < now + 3.0) {
+        const src = _bgmCtx.createBufferSource();
+        src.buffer = _bgmBuf;
+        src.connect(_bgmGain);
+        src.start(_bgmNextAt, _bgmStartOff, _bgmPlayDur);
+        _bgmNextAt += _bgmStep;
+      }
+    }
+    function _bgmLoadAndPlay() {
+      if (_bgmBuf) { _bgmPump(); return; }
+      if (_bgmLoading) return;
+      _bgmLoading = fetch(BGM_DEFAULT)
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(ab => _bgmCtx.decodeAudioData(ab))
+        .then(buf => {
+          _bgmBuf = buf;
+          _bgmStartOff = buf.duration > 57.62 ? (2112 / buf.sampleRate) : 0;
+          _bgmPlayDur = Math.max(4, Math.min(buf.duration - _bgmStartOff, 57.588));
+          _bgmStep = Math.max(2, _bgmPlayDur - 2.0);
+          _bgmNextAt = _bgmCtx.currentTime + 0.02;
+          if (_bgmPlaying) {
+            if (_bgmCtx.state === 'suspended') _bgmCtx.resume().catch(() => { });
+            _bgmPump();
+            if (!_bgmTimer) _bgmTimer = setInterval(_bgmPump, 500);
+          }
+        })
+        .catch(() => { _bgmFallbackStart(); });
+    }
+    function bgmStart() {
+      $('#bgmBtn').classList.add('show');
+      _bgmPlaying = true;
+      _bgmIcon();
+      if (_bgmFallback) { _bgmFallbackStart(); return; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { _bgmFallbackStart(); return; }
+      try {
+        if (!_bgmCtx) {
+          _bgmCtx = new AC();
+          _bgmGain = _bgmCtx.createGain();
+          _bgmGain.gain.value = 0.6;
+          _bgmGain.connect(_bgmCtx.destination);
+        }
+        if (_bgmCtx.state === 'suspended') _bgmCtx.resume().catch(() => { });
+        _bgmLoadAndPlay();
+      } catch (e) { _bgmFallbackStart(); }
     }
     function bgmToggle() {
-      if (_bgmAudio.paused) { _bgmAudio.play().catch(() => { }); }
-      else { _bgmAudio.pause(); }
+      if (_bgmFallback) {
+        if (_bgmAudio.paused) { _bgmPlaying = true; _bgmAudio.play().catch(() => { }); }
+        else { _bgmPlaying = false; _bgmAudio.pause(); }
+        _bgmIcon();
+        return;
+      }
+      if (!_bgmCtx) { bgmStart(); return; }
+      if (_bgmPlaying) {
+        _bgmPlaying = false;
+        _bgmCtx.suspend().catch(() => { });
+      } else {
+        _bgmPlaying = true;
+        _bgmCtx.resume().catch(() => { });
+        _bgmLoadAndPlay();
+      }
+      _bgmIcon();
     }
     _bgmAudio.addEventListener('play', _bgmIcon);
     _bgmAudio.addEventListener('pause', _bgmIcon);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && !_bgmAudio.paused) { _bgmAudio.pause(); _bgmAudio._resume = true; }
-      else if (!document.hidden && _bgmAudio._resume) { _bgmAudio._resume = false; _bgmAudio.play().catch(() => { }); }
+      if (document.hidden) {
+        const active = _bgmFallback ? !_bgmAudio.paused : _bgmPlaying;
+        if (active) {
+          _bgmResume = true;
+          if (_bgmFallback) _bgmAudio.pause();
+          else if (_bgmCtx) { _bgmPlaying = false; _bgmCtx.suspend().catch(() => { }); }
+          _bgmIcon();
+        }
+      } else if (_bgmResume) {
+        _bgmResume = false;
+        if (_bgmFallback) { _bgmPlaying = true; _bgmAudio.play().catch(() => { }); }
+        else if (_bgmCtx) { _bgmPlaying = true; _bgmCtx.resume().catch(() => { }); _bgmLoadAndPlay(); }
+        _bgmIcon();
+      }
     });
 
     /* ═════════ Wishes (localStorage) ═════════ */
